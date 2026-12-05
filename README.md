@@ -34,7 +34,12 @@ print(recovered_data)
 
 **So the hidden message within story of the wizard is "`pip install innocuous`"!** How can this be? Read on to find out, or install the package and start using it yourself...
 
-TODO: Maybe add one more example inside a detail tag where message is "the message could be anything".
+<details>
+<summary>Example: encode any message, e.g. "the message could be anything"</summary>
+
+See [`examples/any_message_example.md`](./examples/any_message_example.md) for a self-contained, offline encode/decode round trip of the arbitrary message **`the message could be anything`**, using the same `main_encode` / `main_decode` API shown above (the LLM is mocked so no model weights are needed).
+
+</details>
 
 ---
 
