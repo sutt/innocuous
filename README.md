@@ -34,7 +34,27 @@ print(recovered_data)
 
 **So the hidden message within story of the wizard is "`pip install innocuous`"!** How can this be? Read on to find out, or install the package and start using it yourself...
 
-TODO: Maybe add one more example inside a detail tag where message is "the message could be anything".
+<details>
+<summary><b>Example: the message could be anything</b></summary>
+
+See <a href="examples/replay_roundtrip.py">examples/replay_roundtrip.py</a> — a full encode → decode
+round-trip that runs with <b>zero model download</b> by replaying real recorded logits from
+<code>tests/data/recorded-logits/</code>. The hidden message is <code>the message could be anything</code>
+in spirit: the example encodes the library's own name inside an iambic-pentameter poem and recovers it
+byte-exact in under a second.
+
+```python
+from stego_llm.core import main_decode
+
+recovered = main_decode(
+    encoded_prompt=initial_prompt + cryptic_text,
+    initial_prompt=initial_prompt,
+    chunk_size=3,
+    num_logprobs=100,
+)
+```
+
+</details>
 
 ---
 
