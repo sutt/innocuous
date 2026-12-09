@@ -34,7 +34,24 @@ print(recovered_data)
 
 **So the hidden message within story of the wizard is "`pip install innocuous`"!** How can this be? Read on to find out, or install the package and start using it yourself...
 
-TODO: Maybe add one more example inside a detail tag where message is "the message could be anything".
+<details>
+<summary><b>One more:</b> a URL hidden in a forum post</summary>
+
+The message could be anything. Here a hiking trip report carries the URL `github.com/sutt/innocuous`. It was made with a small model, [Qwen2.5-0.5B-Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) (~490 MB), so you can decode it on a laptop CPU.
+
+> _Posted in r/hiking by trailmix_42:_
+>
+> _Just got back from a weekend in the White Mountains and it has me in awe once again about how beautiful they are in the summertime with all the snow melting off and all the greenery in bloom with lots of trees in full bloom at the same time with a nice cool temperature that makes it a very good place to start a weekend trip and to end the day in the evenings after the hike is complete in one piece without a hitch and not to mention having the best food ever and a very healthy lunch with lots of greens on board with lots of veggies in a healthy way to help keep the calorie count under_
+
+```bash
+export INNOCUOUS_LLM_PATH=/path/to/qwen2.5-0.5b-instruct-q4_k_m.gguf
+python examples/forum_post_url.py
+# recovered: b'github.com/sutt/innocuous'
+```
+
+The prompt, model, `chunk_size=2` and `num_logprobs=100` are the shared secret; see [examples/forum_post_url.py](./examples/forum_post_url.py). Add `--encode` to generate a fresh post yourself.
+
+</details>
 
 ---
 
