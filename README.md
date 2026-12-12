@@ -34,7 +34,26 @@ print(recovered_data)
 
 **So the hidden message within story of the wizard is "`pip install innocuous`"!** How can this be? Read on to find out, or install the package and start using it yourself...
 
-TODO: Maybe add one more example inside a detail tag where message is "the message could be anything".
+<details>
+<summary>Reproducible coded-message example (no model download required)</summary>
+
+Run the self-contained replay example in [`examples/coded_message.py`](./examples/coded_message.py), which replays recorded `Mistral-7B-Instruct-v0.2` logits from [`tests/data/recorded-logits/visit-boston-1.log`](./tests/data/recorded-logits/visit-boston-1.log) through the real `main_encode` / `main_decode` pipeline:
+
+```bash
+python examples/coded_message.py
+```
+
+- **Initial prompt:** `A great place to visit in boston is the New England Aquarium.`
+- **Hidden payload:** `b'hey'` (`chunk_size=2`, `num_logprobs=100`)
+- **Encoded passage:** `A great place to visit in boston is the New England Aquarium. The Aquarium is a world leader in ocean exploration and marine conservation research. They have over a thousand animals and a wide` *(encoding halts as soon as the final payload bits are embedded)*
+
+To run with your own local GGUF model and custom text instead:
+
+```bash
+python examples/coded_message.py --live --llm-path /path/to/model.gguf --message "hello"
+```
+
+</details>
 
 ---
 
@@ -49,7 +68,7 @@ We'll run the cli script:
 ```bash
 innocuous \
     --initial-prompt-text $'Below is an iambic penatameter poem. Complete it:\nThe king' \
-    --check_size 3 \
+    --chunk-size 3 \
     encode --btc-addr '12Wfw4L3oPJFk2q6osDoZLYAwdFkhvgt4E' \
 ```
 
@@ -164,7 +183,7 @@ Run the following command:
 ```bash
 innocuous \
     --initial-prompt-text $'Below is an iambic penatameter poem. Complete it:\nThe king' \
-    --check_size 3 \
+    --chunk-size 3 \
     encode --text 'hello world' \
 ```
 
@@ -182,7 +201,7 @@ initial_prompt = "Write a poem about a puppy:\n"
 
 generated_text = main_encode(
     initial_prompt=initial_prompt,
-    encoded_prompt=message_to_encode.encode("utf-8"),
+    msg=message_to_encode.encode("utf-8"),
     chunk_size=3, num_logprobs=100,
     llm_path="path/to/model.gguf",  # only nec if `INNOCUOUS_LLM_PATH` not set
 )
