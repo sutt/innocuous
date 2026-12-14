@@ -34,7 +34,32 @@ print(recovered_data)
 
 **So the hidden message within story of the wizard is "`pip install innocuous`"!** How can this be? Read on to find out, or install the package and start using it yourself...
 
-TODO: Maybe add one more example inside a detail tag where message is "the message could be anything".
+<details>
+<summary><b>Example: a hidden message that could be anything (no model download needed)</b></summary>
+
+The verse below reads like an ordinary iambic-pentameter poem, but it secretly
+carries the message **`hello world`**:
+
+> The king with a scepter in hand so bold,  
+> His subjects before him knelt and told,  
+> Of fields barren and crops failing so long,  
+> He vowed to his subjects their plight was not strong,  
+> He swore he had means to make right the wronged past wrongs and right them soon
+
+Watch the whole encode -> decode round-trip reproduce this exact poem with
+**no 4 GB model download**:
+
+```bash
+python examples/coded_message.py
+```
+
+The script replays real token probabilities recorded from a llama.cpp run in
+[`tests/data/recorded-logits/`](./tests/data/recorded-logits/), so it is
+deterministic and runs in about a second. The payload can be any bytes at all;
+this example simply happens to choose `hello world`. To run against a live
+model instead, see [`examples/random_data.py`](./examples/random_data.py).
+
+</details>
 
 ---
 
