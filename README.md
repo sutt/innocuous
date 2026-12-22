@@ -225,6 +225,13 @@ For example run this script:
 ```bash
 python examples/random_data.py
 ```
+
+No model weights needed: `examples/mock_coded_message.py` hides a message and decodes it back using the bundled mock LLM, so it runs on a fresh checkout without downloading anything:
+
+```bash
+python examples/mock_coded_message.py "the message could be anything"
+```
+
 Which will run with full debugging log, which will produce:
 
 ```
