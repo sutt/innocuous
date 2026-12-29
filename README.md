@@ -40,6 +40,16 @@ TODO: Maybe add one more example inside a detail tag where message is "the messa
 
 ### Other Examples
 
+#### A coded message with no model
+
+`examples/coded_message.py` hides `b"hello world"` inside an iambic pentameter stanza and reads it back. It replays token probabilities recorded from a real Mistral-7B-Instruct run, so it runs on a fresh checkout with no GGUF download:
+
+```bash
+python examples/coded_message.py
+```
+
+It prints the stanza, the recovered bytes, and then the same stanza with one word changed, where the message no longer decodes.
+
 Let's encode this _Bitcoin P2PKH address_: **`12Wfw4L3oPJFk2q6osDoZLYAwdFkhvgt4E`** which encodes 20 bytes. 
 
 We're using **Mistral-7b-instruct-Q4** as the underlying LLM.
@@ -293,4 +303,3 @@ Innocuous is very much open-source as all good communication must be: the sender
 - Support for other crypto-currencies addresses.
 
 _Innocuous is built with the help of AI-agent framework [Agro](https://github.com/sutt/agro). Check out the [Dev Summary](./docs/dev-summary.md) to see how the prompts and ai-generation spped up development. And check out the [case-study](https://github.com/sutt/agro/blob/master/docs/case-studies/aba-innocuous-1.md) for a more detailed breakdown of techniques used._ 
-
