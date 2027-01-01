@@ -80,6 +80,8 @@ innocuous \
 
 For more check the [Showcase](./docs/showcase) section in the docs and the [Example Scripts](./examples).
 
+A [recorded chunk-size comparison](examples/compare_chunk_sizes.py) encodes and recovers same 11-byte message chunk sizes 2 and 3 existing logits. Run python -m examples.compare_chunk_sizes after installing dependencies; no model download. Fixtures suffix 250 and 152, decoder dead ends 0 and 1. Reproducible example, not general claim.
+
 ---
 
 ### Use Cases
